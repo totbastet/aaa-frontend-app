@@ -17,19 +17,61 @@
         </a>
       </div>
     </nav>
+    {% if not words and not error and not image %}
+<div class="container mt-3 text-center">
+  <h1 class="mb-4">Загрузка файла</h1>
+</div>
+{% endif %}
 
-    <!-- этот блок можно удалять -->
-    <div class="container">
-      <p class="text-center">
-        Шаблон подключился! Теперь на его базе можно начинать делать веб
-        приложение.
-      </p>
-      <p class="text-center">
-        Удали этот блок и скопируй сюда содержимое тега <code>body</code> из
-        домашнего задания с занятия 2.
-      </p>
-    </div>
-    <!-- блок выше можно удалять -->
+{% if error %}
+<div class="container mt-3">
+  <div class="alert alert-danger mx-auto" role="alert" style="max-width: 600px;">
+    Ошибка: {{ error }}
+  </div>
+</div>
+{% endif %}
+
+{% if image %}
+<div class="container mt-3">
+  <img src="{{ image }}" class="rounded-5 mx-auto d-block" alt="загруженное изображение">
+</div>
+{% endif %}
+
+<div class="container mt-3" style="max-width: 500px;">
+  <form method="post" enctype="multipart/form-data" class="border p-4 rounded-4 bg-light">
+    <p>Выберите файл для загрузки, он будет отправлен после нажатия кнопки.</p>
+    <input class="form-control" type="file" name="file">
+    <button type="submit" class="btn btn-primary w-100">Загрузить</button>
+  </form>
+</div>
+
+{% if words %}
+<div class="container mt-3">
+<table class="table table-striped text-center align-middle">
+  <thead>
+    <tr><th>Слово</th><th>Точность</th><th>Изображение</th></tr>
+  </thead>
+  <tbody>
+    {% for word in words %}
+    <tr>
+      <td>{{ word.word }}</td>
+      <td class="
+        {% if word.accuracy > 0.95 %}
+        table-success
+        {% elif word.accuracy > 0.85 %}
+        table-warning
+        {% elif word.accuracy < 0.5 %}
+        table-danger
+        {% endif %}
+      ">{{ "%.2f" | format(word.accuracy * 100) }}%</td>
+      <td><img src="{{ word.image }}" /></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
 
     <footer class="container mt-5">
       <p class="text-center text-muted">© 2025 Академия Аналитиков Авито</p>
